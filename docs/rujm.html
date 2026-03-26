@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Leaflet Circles Map</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        html, body, #map {
+            height: 100%;
+            margin: 0;
+        }
+
+        .map-title {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(255,255,255,0.9);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: sans-serif;
+            font-size: 14px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .map-title a {
+            color: #0077cc;
+            text-decoration: none;
+        }
+
+        .map-title a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="map-title">
+    <strong>Golan Heights stone circles</strong><br>
+    as published by 
+    <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0339952" target="_blank">
+        Birkenfeld et al. 2026
+    </a>
+</div>
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+
+    const map = L.map('map', {
+        center: [33.0, 35.5],
+        zoom: 9
+    });
+
+    const esriLatest = L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        { attribution: "Esri", maxNativeZoom: 18, maxZoom: 21 }
+    ).addTo(map);
+
+    // Data: [lat, lon, radius_m]
+    const points = [
+        [33.15845, 35.76537, 27.5],
+        [33.10691, 35.71871, 32.5],
+        [33.10504, 35.72167, 32.5],
+        [33.10408, 35.72330, 30],
+        [33.09424, 35.87088, 37.5],
+        [33.08954, 35.74203, 49],
+        [33.08629, 35.75087, 46],
+        [33.08546, 35.75017, 36],
+        [33.07728, 35.75760, 125],
+        [33.05744, 35.91042, 36],
+        [33.03074, 35.80198, 36.5],
+        [33.03064, 35.80056, 47.5],
+        [33.02713, 35.83210, 46],
+        [33.02397, 35.78249, 47.5],
+        [32.99297, 35.82593, 47.5],
+        [32.98349, 35.92379, 27.5],
+        [32.98226, 35.92018, 40],
+        [32.97624, 35.92070, 37.5],
+        [32.96641, 35.78824, 32.5],
+        [32.96382, 35.75786, 45],
+        [32.92750, 35.77816, 40],
+        [32.92471, 35.54838, 0],
+        [32.91690, 35.62468, 52.5],
+        [32.91529, 35.80249, 31],
+        [32.91454, 35.84844, 40],
+        [32.90672, 35.82129, 26],
+        [32.89387, 35.80568, 45],
+        [32.88392, 35.81773, 20],
+        [32.87018, 35.80059, 26.5],
+        [32.85362, 35.76421, 50]
+    ];
+
+    // Create group
+    const circlesGroup = L.layerGroup();
+
+    points.forEach(p => {
+        if (p[2] !== null) {
+            const circle = L.circle([p[0], p[1]], {
+                radius: p[2],
+                color: 'red',
+                fillColor: '#f03',
+                fillOpacity: 0.3
+            });
+            circlesGroup.addLayer(circle);
+        }
+    });
+
+    circlesGroup.addTo(map);
+
+    // Layer control
+    const overlayMaps = {
+        "Circles": circlesGroup
+    };
+
+    L.control.layers(null, overlayMaps, { collapsed: false }).addTo(map);
+
+</script>
+
+</body>
+</html>
